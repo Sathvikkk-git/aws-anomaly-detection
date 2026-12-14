@@ -1,0 +1,16 @@
+sensor,horizon_h,band_nominal,band_hit_rate
+temperature,1,0.8,0.7883101391650099
+temperature,3,0.8,0.7876401813409687
+temperature,6,0.8,0.7692919649960223
+temperature,12,0.8,0.7757083731295765
+temperature,24,0.8,0.7523900573613767
+relative_humidity,1,0.8,0.7910934393638172
+relative_humidity,3,0.8,0.7885150719796389
+relative_humidity,6,0.8,0.7778042959427207
+relative_humidity,12,0.8,0.7915472779369628
+relative_humidity,24,0.8,0.7846558317399618
+atmospheric_pressure,1,0.8,0.7937972166998012
+atmospheric_pressure,3,0.8,0.7872425037779368
+atmospheric_pressure,6,0.8,0.7907716785998409
+atmospheric_pressure,12,0.8,0.7808022922636103
+atmospheric_pressure,24,0.8,0.772068196303378

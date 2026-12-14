@@ -1,0 +1,67 @@
+part,sensor,measure,split,value
+forecast,temperature,MAE at 1 h,fitted on (2012-17),0.3126074392363903
+forecast,temperature,MAE at 6 h,fitted on (2012-17),0.5607920931095788
+forecast,temperature,MAE at 24 h,fitted on (2012-17),0.6507018871913682
+forecast,temperature,MAE at 1 h,validation 2018,0.4631845463462196
+forecast,temperature,MAE at 6 h,validation 2018,0.8647769235193331
+forecast,temperature,MAE at 24 h,validation 2018,0.8554959968981423
+forecast,temperature,MAE at 1 h,test 2019-20,0.5072664288747163
+forecast,temperature,MAE at 6 h,test 2019-20,0.9368306990391253
+forecast,temperature,MAE at 24 h,test 2019-20,0.960234323200922
+forecast,relative_humidity,MAE at 1 h,fitted on (2012-17),2.1064928872530597
+forecast,relative_humidity,MAE at 6 h,fitted on (2012-17),3.7544382160755223
+forecast,relative_humidity,MAE at 24 h,fitted on (2012-17),4.650939475290112
+forecast,relative_humidity,MAE at 1 h,validation 2018,2.9941609532585556
+forecast,relative_humidity,MAE at 6 h,validation 2018,5.928830131172642
+forecast,relative_humidity,MAE at 24 h,validation 2018,6.640363209902974
+forecast,relative_humidity,MAE at 1 h,test 2019-20,3.2497068600397903
+forecast,relative_humidity,MAE at 6 h,test 2019-20,6.345588019219371
+forecast,relative_humidity,MAE at 24 h,test 2019-20,7.105795293573514
+forecast,atmospheric_pressure,MAE at 1 h,fitted on (2012-17),0.24900264892163848
+forecast,atmospheric_pressure,MAE at 6 h,fitted on (2012-17),0.3954969903812549
+forecast,atmospheric_pressure,MAE at 24 h,fitted on (2012-17),0.6182472198828848
+forecast,atmospheric_pressure,MAE at 1 h,validation 2018,0.30190135346465896
+forecast,atmospheric_pressure,MAE at 6 h,validation 2018,0.5283580332366908
+forecast,atmospheric_pressure,MAE at 24 h,validation 2018,0.7329460965054323
+forecast,atmospheric_pressure,MAE at 1 h,test 2019-20,0.3083962891598046
+forecast,atmospheric_pressure,MAE at 6 h,test 2019-20,0.5424630684932763
+forecast,atmospheric_pressure,MAE at 24 h,test 2019-20,0.8006831707400782
+regression,temperature,R2 cross-sensor,fitted on (2012-17),0.9621933497143877
+regression,temperature,R2 neighbour check,fitted on (2012-17),0.9924939765831713
+regression,temperature,R2 cross-sensor,validation 2018,0.9034561798653523
+regression,temperature,R2 neighbour check,validation 2018,0.9474966578142169
+regression,temperature,R2 cross-sensor,test 2019-20,0.8984367455789541
+regression,temperature,R2 neighbour check,test 2019-20,0.9535721104007273
+regression,temperature,R2 neighbour check,out-of-fold on 2012-17,0.9796845442867146
+regression,relative_humidity,R2 cross-sensor,fitted on (2012-17),0.9574744960318039
+regression,relative_humidity,R2 neighbour check,fitted on (2012-17),0.9920729511191071
+regression,relative_humidity,R2 cross-sensor,validation 2018,0.880210279320346
+regression,relative_humidity,R2 neighbour check,validation 2018,0.9540495603479975
+regression,relative_humidity,R2 cross-sensor,test 2019-20,0.865696587452272
+regression,relative_humidity,R2 neighbour check,test 2019-20,0.9485668937050911
+regression,relative_humidity,R2 neighbour check,out-of-fold on 2012-17,0.9754587455619836
+regression,atmospheric_pressure,R2 cross-sensor,fitted on (2012-17),0.9024825282066853
+regression,atmospheric_pressure,R2 neighbour check,fitted on (2012-17),0.996535545064328
+regression,atmospheric_pressure,R2 cross-sensor,validation 2018,0.7491354817816078
+regression,atmospheric_pressure,R2 neighbour check,validation 2018,0.9805431544526508
+regression,atmospheric_pressure,R2 cross-sensor,test 2019-20,0.7508684755178635
+regression,atmospheric_pressure,R2 neighbour check,test 2019-20,0.9809383645743047
+regression,atmospheric_pressure,R2 neighbour check,out-of-fold on 2012-17,0.9914011325781936
+detector,temperature,normal hours flagged,fitted on (2012-17),8.173941474579042e-05
+detector,temperature,normal hours flagged,validation 2018,0.008789954337899543
+detector,temperature,normal hours flagged,test 2019-20,0.011529898218829517
+detector,relative_humidity,normal hours flagged,fitted on (2012-17),4.086970737289521e-05
+detector,relative_humidity,normal hours flagged,validation 2018,0.01358447488584475
+detector,relative_humidity,normal hours flagged,test 2019-20,0.01948155216284987
+detector,atmospheric_pressure,normal hours flagged,fitted on (2012-17),0.0
+detector,atmospheric_pressure,normal hours flagged,validation 2018,0.0017123287671232876
+detector,atmospheric_pressure,normal hours flagged,test 2019-20,0.0030216284987277355
+diagnosis,temperature,"type accuracy, faulty hours",fitted on (2012-17),0.9992325402916347
+diagnosis,temperature,"type accuracy, faulty hours",validation 2018,0.645123384253819
+diagnosis,temperature,"type accuracy, faulty hours",test 2019-20,0.6262820512820513
+diagnosis,relative_humidity,"type accuracy, faulty hours",fitted on (2012-17),0.999009900990099
+diagnosis,relative_humidity,"type accuracy, faulty hours",validation 2018,0.8035714285714286
+diagnosis,relative_humidity,"type accuracy, faulty hours",test 2019-20,0.8327137546468402
+diagnosis,atmospheric_pressure,"type accuracy, faulty hours",fitted on (2012-17),0.9994246260069045
+diagnosis,atmospheric_pressure,"type accuracy, faulty hours",validation 2018,0.8742586002372479
+diagnosis,atmospheric_pressure,"type accuracy, faulty hours",test 2019-20,0.9084745762711864

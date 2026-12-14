@@ -1,0 +1,4 @@
+sensor,A_faulty_hours,A_accuracy,A_macro_f1,B_flagged_hours,B_accuracy_all_flags,B_accuracy_true_faults,C_events_flagged,C_event_accuracy,D_supervised_det_precision,D_supervised_det_recall,D_supervised_det_f1,D_supervised_false_alarms_per_1000h,recall_spike,recall_stuck,recall_drift,recall_offset,recall_noise,recall_dropout
+temperature,1560,0.6263,0.7169,1578,0.4975,0.6434,51,0.8039,0.3943,0.5994,0.4757,130.3558,0.8333,1.0,0.3745,0.5532,0.6494,1.0
+relative_humidity,1345,0.8327,0.8372,1066,0.6492,0.8906,43,0.9767,0.4671,0.6751,0.5521,92.2447,0.8333,1.0,0.8509,0.6136,0.7647,1.0
+atmospheric_pressure,1180,0.9085,0.9099,1228,0.6954,0.8952,53,0.9245,0.6746,0.6729,0.6737,33.6083,0.9444,1.0,0.9961,0.5532,0.899,1.0

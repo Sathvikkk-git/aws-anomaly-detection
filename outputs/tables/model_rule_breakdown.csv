@@ -1,0 +1,16 @@
+sensor,rule,threshold,test_flags,test_true_faults
+temperature,range,,0,0
+temperature,missing,,119,119
+temperature,step,7.1,35,16
+temperature,spike,5.1,21,20
+temperature,persistence,9.0,279,278
+relative_humidity,range,,193,193
+relative_humidity,missing,,99,99
+relative_humidity,step,42.0,12,4
+relative_humidity,spike,25.0,26,16
+relative_humidity,persistence,13.0,277,277
+atmospheric_pressure,range,,0,0
+atmospheric_pressure,missing,,101,101
+atmospheric_pressure,step,3.9,48,25
+atmospheric_pressure,spike,2.3,43,41
+atmospheric_pressure,persistence,5.0,148,147

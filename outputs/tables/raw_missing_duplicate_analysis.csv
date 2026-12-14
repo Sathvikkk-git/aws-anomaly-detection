@@ -1,0 +1,8 @@
+Variable,Data_Type,Missing_Count,Missing_Percentage (%)
+timestamp,object,0,0.0
+temperature,float64,843,1.1995
+relative_humidity,float64,1054,1.4998
+atmospheric_pressure,float64,702,0.9989
+wind_speed,float64,0,0.0
+wind_direction,int64,0,0.0
+rainfall,float64,0,0.0

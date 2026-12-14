@@ -1,0 +1,14 @@
+Metric / Attribute,Original Dataset,Cleaned Dataset
+Original Row Count,"70,277","70,277"
+Final Row Count,"70,277","70,272"
+Original Column Count,7,7
+Final Column Count,7,28
+Missing Values Before Preprocessing,"2,599","2,599"
+Missing Values After Preprocessing,"2,599",0
+Duplicate Records Before,5,5
+Duplicate Records After,5,0
+Invalid Sensor Readings Handled,0,3
+Rows Removed (Duplicates/Corrupted),0,5
+Rows Retained (%),100.0%,99.99%
+Features Added,0,21
+Primary Scaler Applied,None (Raw Units),StandardScaler (model_ready_dataset.csv only)

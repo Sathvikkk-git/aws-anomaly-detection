@@ -1,0 +1,118 @@
+================================================================================
+HOW TO RUN — AWS ANOMALY DETECTION AND PROBABLE FAULT DIAGNOSIS
+================================================================================
+
+DATA NOTE: the data is Open-Meteo modelled hourly weather for the Mahabaleshwar
+coordinates (plus 6 nearby locations), with sensor faults injected by code. It is
+not the HACPL station's own sensor record. See README.md, "Data — read this first".
+
+--------------------------------------------------------------------------------
+1. SET UP (once)
+--------------------------------------------------------------------------------
+Open PowerShell or Command Prompt in the project folder, then:
+
+   pip install -r requirements.txt
+
+All scripts use paths relative to the project folder, so the folder can be
+moved or copied to another computer. PyTorch is NOT needed: the deep-learning
+models are saved as ONNX files in models/ and run with onnxruntime.
+
+--------------------------------------------------------------------------------
+2. START THE WEB APP (the demo)
+--------------------------------------------------------------------------------
+   python server/api.py
+
+Then open http://localhost:8000 in your browser. Stop with Ctrl+C.
+The page is plain HTML, CSS and JavaScript (folder web/); it asks the Python API
+(server/api.py, FastAPI) to run the saved models. Pages (top bar):
+   Live            starts replaying by itself: the station is played hour by
+                   hour and every model runs on each new reading. Pause stops it;
+                   it parks while you are on another page and picks up again when
+                   you come back. Alerts appear after 6 h and
+                   are confirmed at 36 h. Click an alert to see why it fired.
+                   Green dots/lines are the repaired estimates for flagged hours.
+                   "Show injected faults" shows the answer key.
+   Forecast        24 h forecast of the three sensors from the readings so far, with
+                   an 80% range and what really happened. This walks forward by
+                   itself too; Pause stops it, and so does choosing a time or an
+                   example, so the moment you picked stays on screen. Choose raw
+                   or repaired readings as input, or jump to a moment with a
+                   broken sensor. Live and Forecast share one station clock, so
+                   whichever you open carries on from where the other had got to.
+   Break a sensor  choose sensor, fault, start, duration and size, press
+                   "Break it and detect". "Pick a hidden fault for me" hides the
+                   fault so the audience can guess along with the system.
+   Incidents       every incident in the test period; click a row for reasons.
+   Results         all detectors compared, diagnosis, health index, robustness.
+   Neighbours      map of the 6 neighbours and how this station compares.
+"Night" in the top right switches to the dark theme. Works on a phone too.
+Without internet the page uses a system font instead of Barlow; nothing else changes.
+
+Alternative: the earlier Streamlit version of the same app:
+   streamlit run scripts/app.py
+
+--------------------------------------------------------------------------------
+3. RE-RUN THE PIPELINE (optional; all outputs are already present)
+--------------------------------------------------------------------------------
+Stage 1 — data preparation and EDA
+   python scripts/audit_raw_dataset.py        -> documentation/DATASET_AUDIT.md, outputs/tables/
+   python scripts/preprocess_aws_data.py      -> data/cleaned/*.csv, before/after table
+   python scripts/eda_and_visualization.py    -> 15 figures in outputs/figures/ (+ presentation/)
+
+Stage 2 — detection, diagnosis, health index, repair, forecasting, dashboard (about 10 minutes)
+   python scripts/run_modeling.py             -> data/benchmark/, models/,
+                                                 outputs/tables/model_*.csv,
+                                                 outputs/figures/models/,
+                                                 outputs/dashboard/aws_dashboard.html
+                                                 (also trains models/correction.joblib and
+                                                 models/forecast_*.joblib, tables model_correction_*
+                                                 and model_forecast_*)
+   python scripts/robustness.py               (optional, ~25 min) repeats everything on
+                                                 2 new fault seeds -> robustness table
+Extras (optional)
+   python scripts/overfit_check.py            train vs validation vs test comparison
+                                                 -> outputs/tables/model_overfit_check.csv
+   python scripts/make_extra_figures.py       3 presentation figures m06-m08 (repair, forecast from a
+                                                 broken sensor, overfitting) -> outputs/figures/models/
+
+Only when needed:
+   python scripts/fetch_neighbours.py         neighbour data (already in data/neighbours/;
+                                              needs internet; skips files that exist)
+   pip install -r requirements-deep.txt
+   python scripts/run_modeling.py --deep      re-trains the LSTM and Transformer (PyTorch,
+                                              ~8 min on CPU; results can differ slightly
+                                              between machines)
+   python scripts/fetch_raw_dataset.py        skips if the raw file exists; --force
+                                              re-downloads (values may differ slightly)
+
+--------------------------------------------------------------------------------
+4. OFFLINE DASHBOARD (no Python needed)
+--------------------------------------------------------------------------------
+   Double-click outputs/dashboard/aws_dashboard.html (any browser, works offline).
+   Static summary of the saved results; the live app above is the full version.
+
+--------------------------------------------------------------------------------
+5. NOTEBOOKS
+--------------------------------------------------------------------------------
+   jupyter notebook   (then open the notebooks/ folder)
+
+   01_raw_data_audit.ipynb                          raw data inspection
+   02_data_cleaning_and_feature_engineering.ipynb   re-runs cleaning, shows result
+   03_exploratory_data_analysis.ipynb               re-runs EDA figures
+   04_modeling_results.ipynb                        shows detection and diagnosis
+                                                    results (does not retrain)
+
+Notebooks 02 and 03 re-run their scripts and overwrite those outputs.
+
+--------------------------------------------------------------------------------
+6. WHAT TO SHOW
+--------------------------------------------------------------------------------
+   python server/api.py                   web app at http://localhost:8000 (live demo)
+   README.md                              overview, data source, headline results
+   documentation/MODELING_RESULTS.md      methods, full results, limitations
+   documentation/DECISION_LOG.md          32 decisions with evidence (incl. what failed)
+   documentation/DATASET_AUDIT.md         raw data audit
+   outputs/figures/models/                PR curves, recall by fault type,
+                                          detection timeline, confusion matrices
+   outputs/figures/presentation/          15 EDA figures (300 DPI)
+================================================================================

@@ -1,0 +1,61 @@
+sensor,horizon_h,input,n,mae,rmse
+temperature,1,"faulted, raw readings",2779,1.3732648298548586,1.8941275148204058
+temperature,1,persistence on raw readings,2779,1.9277797768981646,2.8074787172534283
+temperature,3,"faulted, raw readings",2779,1.4865646323886106,1.97597619410926
+temperature,3,persistence on raw readings,2779,3.005512774379273,4.028767292237936
+temperature,6,"faulted, raw readings",2779,1.5376140254577628,2.015628963474488
+temperature,6,persistence on raw readings,2779,4.4395465994962215,5.732464420712327
+temperature,12,"faulted, raw readings",2779,1.5662318564223512,2.082738348961681
+temperature,12,persistence on raw readings,2779,5.721252249010436,6.995294748229668
+temperature,24,"faulted, raw readings",2779,1.5304150705613657,2.0544629445701017
+temperature,24,persistence on raw readings,2779,2.0318567830154732,2.896431156110133
+temperature,1,"faulted, corrected readings",2779,0.7118553812683968,0.9990505043711876
+temperature,3,"faulted, corrected readings",2779,0.9471695181926262,1.2963756394757062
+temperature,6,"faulted, corrected readings",2779,1.0748806818986893,1.452587721610595
+temperature,12,"faulted, corrected readings",2779,1.1372129357612097,1.5293419154145593
+temperature,24,"faulted, corrected readings",2779,1.093724508023717,1.4918957295767545
+temperature,1,clean readings,2779,0.5560271505027672,0.8064649632373249
+temperature,3,clean readings,2779,0.8649407515033621,1.210473028835918
+temperature,6,clean readings,2779,1.0215277659133435,1.3961971454149154
+temperature,12,clean readings,2779,1.1120586547176794,1.5094551096494662
+temperature,24,clean readings,2779,1.0325023657300614,1.4429104762643108
+relative_humidity,1,"faulted, raw readings",2564,6.094247809231336,8.786731478418956
+relative_humidity,1,persistence on raw readings,2564,7.373092823712947,10.978985697689838
+relative_humidity,3,"faulted, raw readings",2564,7.273601849764713,9.878097293598307
+relative_humidity,3,persistence on raw readings,2564,11.87369344773791,16.28896393693735
+relative_humidity,6,"faulted, raw readings",2564,8.123834024115535,10.879814298340436
+relative_humidity,6,persistence on raw readings,2564,16.791790171606866,22.47966733834702
+relative_humidity,12,"faulted, raw readings",2564,8.73486997224703,12.086629558464534
+relative_humidity,12,persistence on raw readings,2564,21.2781864274571,27.64542365569687
+relative_humidity,24,"faulted, raw readings",2564,9.00927704964915,12.604671749325526
+relative_humidity,24,persistence on raw readings,2564,10.374598283931357,14.941089172842348
+relative_humidity,1,"faulted, corrected readings",2564,4.62089745924653,6.407542529836268
+relative_humidity,3,"faulted, corrected readings",2564,6.0577007534095735,8.267781718961679
+relative_humidity,6,"faulted, corrected readings",2564,7.282345172156477,9.799093657410117
+relative_humidity,12,"faulted, corrected readings",2564,7.922894085550877,11.01580431373334
+relative_humidity,24,"faulted, corrected readings",2564,7.903701621312984,11.083435408692683
+relative_humidity,1,clean readings,2564,3.5318700066227464,4.972119151845862
+relative_humidity,3,clean readings,2564,5.37849594850325,7.4473047261164345
+relative_humidity,6,clean readings,2564,6.8280142081092405,9.286939388235842
+relative_humidity,12,clean readings,2564,7.583638320734813,10.68839128014922
+relative_humidity,24,clean readings,2564,7.5044169310543545,10.821159396681201
+atmospheric_pressure,1,"faulted, raw readings",2399,1.0360354445815734,1.5977426582808036
+atmospheric_pressure,1,persistence on raw readings,2399,1.2930762817840764,1.9407776632138312
+atmospheric_pressure,3,"faulted, raw readings",2399,1.1246743095733522,1.6554931541088076
+atmospheric_pressure,3,persistence on raw readings,2399,1.8786577740725308,2.472265279842196
+atmospheric_pressure,6,"faulted, raw readings",2399,1.1752840364533603,1.6833027075839047
+atmospheric_pressure,6,persistence on raw readings,2399,2.4600750312630275,3.1104208425242397
+atmospheric_pressure,12,"faulted, raw readings",2399,1.2381423272869139,1.7403128404652417
+atmospheric_pressure,12,persistence on raw readings,2399,2.4147825482840095,3.0710171150726224
+atmospheric_pressure,24,"faulted, raw readings",2399,1.3643728983069412,1.826642831655908
+atmospheric_pressure,24,persistence on raw readings,2399,1.537778240933722,2.138252954140789
+atmospheric_pressure,1,"faulted, corrected readings",2399,0.394686792843598,0.5694299362816183
+atmospheric_pressure,3,"faulted, corrected readings",2399,0.499422127250027,0.6707125600302548
+atmospheric_pressure,6,"faulted, corrected readings",2399,0.5693223377842724,0.7474517620551675
+atmospheric_pressure,12,"faulted, corrected readings",2399,0.6692174825991081,0.8561695285898642
+atmospheric_pressure,24,"faulted, corrected readings",2399,0.7903043373499348,0.9981870118576075
+atmospheric_pressure,1,clean readings,2399,0.3100785980598208,0.41249333264085136
+atmospheric_pressure,3,clean readings,2399,0.4439158420356791,0.5738136433910863
+atmospheric_pressure,6,clean readings,2399,0.5266599897892753,0.6758323421972507
+atmospheric_pressure,12,clean readings,2399,0.6423437155738406,0.8120259237426282
+atmospheric_pressure,24,clean readings,2399,0.7709792563953305,0.959315588460225

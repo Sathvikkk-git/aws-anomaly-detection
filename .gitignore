@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data is rebuilt by the fetch scripts (see README "Data" section)
+data/
+
+# Submission files, zip bundles and backups (not part of the code project)
+*.zip
+*.docx
+_backup_before_doc_fix_*/
+Claude outputs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local working notes and course documents (not published)
+study_guide/
+PROJECT_FACTS.md
+report.txt
+outputs/reports/report.txt
+scripts/create_report_txt.py

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Sensor Health</title>
+  <meta name="description" content="Live anomaly detection, fault diagnosis and sensor health for the Mahabaleshwar automatic weather station.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b3a9c'/%3E%3Cpath d='M4 20c4 0 4-9 8-9s4 12 8 12 4-8 8-8' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="7" fill="var(--ink)"/>
+        <path d="M4 21c4 0 4-10 8.5-10s4 13 8.5 13 4-9 9-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Mahabaleshwar weather station</h1>
+        <p>Sensor health monitor for temperature, humidity and pressure</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#/live">Live</a>
+      <a href="#/forecast">Forecast</a>
+      <a href="#/break">Break a sensor</a>
+      <a href="#/incidents">Incidents</a>
+      <a href="#/results">Results</a>
+      <a href="#/neighbours">Neighbours</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">Night</button>
+  </header>
+
+  <main>
+    <div class="error" id="globalError" role="alert" hidden></div>
+
+    <!-- ===================== LIVE ===================== -->
+    <section class="page" id="page-live" aria-labelledby="live-h">
+      <h2 id="live-h" class="sr-only" hidden>Live</h2>
+      <div class="clockbar">
+        <div class="clock" aria-live="polite">
+          <div><span class="date" id="clkDate">–</span><span class="time" id="clkTime"></span></div>
+          <div class="sub" id="clkSub">Replaying the station hour by hour.</div>
+        </div>
+        <div class="controls">
+          <label class="field"><span>Start from</span>
+            <input type="date" id="liveStart"></label>
+          <div class="field"><span>Speed</span>
+            <div class="seg" id="liveSpeed" role="group" aria-label="Hours per step">
+              <button type="button" data-v="1">1 h</button><button type="button" data-v="3" aria-pressed="true">3 h</button><button type="button" data-v="6">6 h</button><button type="button" data-v="12">12 h</button>
+            </div>
+          </div>
+          <button class="btn primary" id="livePlay" type="button">Play</button>
+          <button class="btn" id="liveStep" type="button">Step</button>
+          <label class="switch"><input type="checkbox" id="liveTruth"> Show injected faults</label>
+        </div>
+      </div>
+
+      <div class="strip" id="gauges"></div>
+
+      <div class="live-grid">
+        <div>
+          <div class="recorder">
+            <div class="legend">
+              <span><i class="lg-line"></i>reading</span>
+              <span><i class="lg-dot"></i>flagged</span>
+              <span><i class="lg-ring"></i>flagged, waiting for more data</span>
+              <span id="lgTruth" hidden><i class="lg-band"></i>injected fault</span>
+            </div>
+            <div class="chart" id="liveChart"></div>
+            <div class="tooltip" id="liveTip" hidden></div>
+          </div>
+          <div class="explain" id="liveExplain" hidden></div>
+        </div>
+        <aside class="log" aria-labelledby="log-h">
+          <header><h3 id="log-h">Alert log</h3><span class="small muted" id="logCount"></span></header>
+          <p class="empty" id="logEmpty">No alerts yet. An alert is raised once a flagged hour is <span class="delay">6</span> h old, and confirmed at <span class="confirm">36</span> h.</p>
+          <ol id="logList"></ol>
+          <div class="score" id="logScore" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== FORECAST ===================== -->
+    <section class="page" id="page-forecast" hidden aria-labelledby="fc-h">
+      <h2 id="fc-h">Forecast</h2>
+      <p class="lede">From the readings received so far, the system forecasts the next 24 hours of temperature, humidity and pressure. Feed it a broken sensor as it came and the forecast goes wrong; feed it the repaired readings and it recovers. The green dotted line is what really happened.</p>
+      <div class="toolbar">
+        <label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span>Forecast made on</span><input type="date" id="fcDay"></label>
+        <label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span>at</span><select id="fcHour"></select></label>
+        <button class="btn" type="button" id="fcBack" aria-label="Six hours earlier">&minus; 6 h</button>
+        <button class="btn" type="button" id="fcFwd" aria-label="Six hours later">+ 6 h</button>
+        <button class="btn primary" type="button" id="fcPlay">Pause</button>
+        <select id="fcExample" aria-label="Jump to a moment with a broken sensor"></select>
+      </div>
+      <div class="toolbar">
+        <span class="muted">Forecast from</span>
+        <div class="seg" id="fcSource" role="group" aria-label="Which readings the forecast uses"></div>
+        <span class="small muted" id="fcNote"></span>
+      </div>
+      <div class="recorder">
+        <div class="legend">
+          <span><i class="lg-line"></i>reading sent</span>
+          <span><i class="lg-dot"></i>flagged</span>
+          <span><i class="lg-fix"></i>repaired estimate</span>
+          <span><i class="lg-fc"></i>forecast</span>
+          <span><i class="lg-area"></i>80% range</span>
+          <span><i class="lg-act"></i>what happened</span>
+          <span><i class="lg-dash"></i>"same as now"</span>
+        </div>
+        <div class="chart" id="fcChart"></div>
+        <div class="tooltip" id="fcTip" hidden></div>
+      </div>
+      <div class="fc-score" id="fcScore"></div>
+    </section>
+
+    <!-- ===================== BREAK ===================== -->
+    <section class="page" id="page-break" hidden aria-labelledby="break-h">
+      <h2 id="break-h">Break a sensor</h2>
+      <p class="lede">Pick ten days of clean data, break one sensor the way you choose, and see whether the system finds the fault, names it and explains it. Or let it pick a hidden fault and guess along.</p>
+      <div class="break-grid">
+        <form class="form" id="breakForm">
+          <label class="field"><span>Ten days starting</span><input type="date" id="bkDay"></label>
+          <div class="field"><span>Sensor</span>
+            <div class="seg" id="bkSensor" role="group" aria-label="Sensor"></div></div>
+          <div class="field"><span>Fault</span><div class="faults" id="bkFault" role="group" aria-label="Fault type"></div></div>
+          <div class="field">
+            <div class="range-row"><span>Starts after</span><output id="bkStartOut"></output></div>
+            <input type="range" id="bkStart" min="0" max="220" value="96" aria-label="Fault start in hours">
+          </div>
+          <div class="field" id="bkDurField">
+            <div class="range-row"><span>Lasts</span><output id="bkDurOut"></output></div>
+            <input type="range" id="bkDur" min="2" max="168" value="48" aria-label="Fault duration in hours">
+          </div>
+          <div class="field" id="bkMagField">
+            <div class="range-row"><span id="bkMagLabel">Size</span><output id="bkMagOut"></output></div>
+            <input type="range" id="bkMag" step="0.1" aria-label="Fault size">
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit" id="bkGo">Break it and detect</button>
+            <button class="btn" type="button" id="bkSurprise">Pick a hidden fault for me</button>
+          </div>
+        </form>
+        <div id="bkResult">
+          <div class="placeholder">Choose a fault on the left and press <b>Break it and detect</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INCIDENTS ===================== -->
+    <section class="page" id="page-incidents" hidden aria-labelledby="inc-h">
+      <h2 id="inc-h">Incidents in the test period</h2>
+      <p class="lede">Every stretch of flagged hours from January 2019 to June 2020, with what the system thought it was and what was actually injected. Select a row to see the reasons.</p>
+      <div class="toolbar">
+        <div class="seg" id="incSensor" role="group" aria-label="Sensor"></div>
+        <div class="seg" id="incFilter" role="group" aria-label="Filter">
+          <button type="button" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-v="false">False alarms</button>
+          <button type="button" data-v="wrong">Wrong type</button>
+        </div>
+        <span class="small muted" id="incSummary"></span>
+      </div>
+      <div class="table-wrap scroll-400"><table id="incTable"></table></div>
+      <div class="explain" id="incExplain" hidden></div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section class="page" id="page-results" hidden aria-labelledby="res-h">
+      <h2 id="res-h">How well it works</h2>
+      <p class="lede">Measured on January 2019 to June 2020, which no model saw while being built. Thresholds and the final detector were chosen on 2018.</p>
+      <div class="headline" id="resHeadline"></div>
+      <div class="section"><h3>Every detector compared</h3>
+        <p>F1 balances catching faulty hours (recall) against raising false alarms (precision). The final detector combines the QC rules with the neighbour-station check.</p>
+        <div class="chart" id="resBars"></div></div>
+      <div class="section"><h3>Which faults get caught</h3>
+        <p>Share of injected fault events caught by the final detector, with the rules alone for comparison.</p>
+        <div class="table-wrap"><table class="heat" id="resTypes"></table></div></div>
+      <div class="section"><h3>Naming the fault</h3><div class="table-wrap"><table id="resDiag"></table></div></div>
+      <div class="section"><h3>Daily health index against the truth</h3><div class="table-wrap"><table id="resHealth"></table></div></div>
+      <div class="section"><h3>Repairing the readings</h3>
+        <p>When a reading is flagged, the system replaces it with an estimate from the neighbour stations or the other sensors, or leaves it alone when no estimate does better. The table shows the average size of the error, in the sensor's own unit, before and after repair, on the test period.</p>
+        <div class="table-wrap"><table id="resFix"></table></div>
+        <div class="table-wrap" style="margin-top:14px"><table id="resFixTypes"></table></div></div>
+      <div class="section"><h3>Forecasting the next 24 hours</h3>
+        <p>Average error on clean readings in 2019 to 2020, which the model never saw. "Best simple guess" is the best of three: same as now, same hour yesterday, normal for the time of year. Yesterday is hard to beat beyond half a day on this smooth modelled data, so the real gains are in the first hours.</p>
+        <div class="table-wrap"><table id="resFc"></table></div></div>
+      <div class="section"><h3>Forecasting from a broken sensor</h3>
+        <p>Six-hour forecasts started while a sensor was faulty or had been in the last 24 hours. The true future is scored. Repairing first brings the error most of the way back to what clean readings give.</p>
+        <div class="table-wrap"><table id="resFcFault"></table></div></div>
+      <div class="section"><h3>Repeated on new random faults</h3>
+        <p>The whole pipeline was re-run on two fresh sets of injected faults to check the results are not luck.</p>
+        <div class="table-wrap"><table id="resRobust"></table></div></div>
+      <div class="section"><h3>All numbers</h3><div class="table-wrap scroll-400"><table id="resAll"></table></div></div>
+    </section>
+
+    <!-- ===================== NEIGHBOURS ===================== -->
+    <section class="page" id="page-neighbours" hidden aria-labelledby="nb-h">
+      <h2 id="nb-h">Neighbour stations</h2>
+      <p class="lede">The station is compared with six nearby locations. Weather shows up at all of them; a broken sensor shows up at only one. The dotted line is what the neighbours say this station should read.</p>
+      <div class="nb-grid">
+        <div class="card-plain"><div class="map" id="nbMap"></div><div class="table-wrap" style="box-shadow:none;margin-top:10px"><table id="nbTable"></table></div></div>
+        <div class="card-plain">
+          <div class="toolbar">
+            <div class="seg" id="nbSensor" role="group" aria-label="Sensor"></div>
+            <label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span>From</span><input type="date" id="nbStart"></label>
+          </div>
+          <div class="legend">
+            <span><i class="lg-line"></i>this station</span>
+            <span><i class="lg-dash"></i>expected from neighbours</span>
+            <span><i class="lg-line" style="background:var(--grid-strong)"></i>neighbours</span>
+            <span><i class="lg-band"></i>injected fault</span>
+          </div>
+          <div class="chart" id="nbChart"></div>
+          <div class="tooltip" id="nbTip" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Data: Open-Meteo modelled hourly weather for Mahabaleshwar and six nearby locations, 2012–2020, with sensor faults injected by code so every result can be checked against the truth. Models run on your computer through the project's Python API.</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

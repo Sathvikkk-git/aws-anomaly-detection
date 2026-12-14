@@ -1,0 +1,4 @@
+sensor,neighbours,fit_r2_out_of_fold,resid_sd_1h,resid_sd_24h,resid_sd_72h,test_f1_check_alone,test_f1_rules_alone,test_f1_final,threshold
+temperature,6,0.9797,0.567,0.327,0.287,0.7438,0.419,0.7776,5.075
+relative_humidity,6,0.9755,3.87,2.293,2.053,0.4855,0.5962,0.6445,3.889
+atmospheric_pressure,6,0.9914,0.29,0.171,0.147,0.7493,0.392,0.7924,7.391

@@ -1,0 +1,7 @@
+# Only needed to RE-TRAIN the deep-learning detectors (scripts/train_deep.py).
+# The trained models are already saved as ONNX files in models/, and running
+# them needs only onnxruntime (in requirements.txt).
+-r requirements.txt
+torch>=2.3
+onnx>=1.16
+onnxscript>=0.1

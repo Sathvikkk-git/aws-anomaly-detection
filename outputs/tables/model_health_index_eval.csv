@@ -1,0 +1,4 @@
+sensor,test_days,spearman_r,mae_points,true_unhealthy_days,unhealthy_days_caught,false_warning_days,false_warning_rate,status_agreement,mean_shi,mean_true_health
+temperature,524,0.759,4.52,86,0.814,19,0.043,0.92,91.28,89.89
+relative_humidity,524,0.668,4.89,77,0.636,23,0.051,0.891,93.53,91.21
+atmospheric_pressure,524,0.848,2.76,71,0.845,11,0.024,0.95,92.76,92.47

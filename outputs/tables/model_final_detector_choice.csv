@@ -1,0 +1,4 @@
+sensor,hybrid_ml_model,pooled_val_f1,val_draws,threshold
+temperature,spatial,0.7428,5,5.0745996509977465
+relative_humidity,spatial,0.6528,5,3.889136549071089
+atmospheric_pressure,spatial,0.8236,5,7.390848493960206

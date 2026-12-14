@@ -1,0 +1,7 @@
+sensor,model,window_h,parameters,epochs,holdout_mse,holdout_r2,train_seconds
+temperature,lstm_ae,48,13897,80,0.27262,0.7699,92.1
+temperature,transformer,72,19777,11,0.09585,0.8983,84.9
+relative_humidity,lstm_ae,48,13897,80,0.25572,0.8208,55.4
+relative_humidity,transformer,72,19777,9,0.17691,0.8651,73.4
+atmospheric_pressure,lstm_ae,48,13897,54,0.12145,0.8932,36.6
+atmospheric_pressure,transformer,72,19777,10,0.25711,0.762,76.3
